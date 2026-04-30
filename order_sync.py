@@ -16,9 +16,17 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 def process_order_with_retry(order, max_retries=3, delay=2):
+    order_id = order["id"]
+
+    if is_already_processed(order_id):
+        logger.info("Order %d has already been processed.", order_id)
+        return True
+
     for attempt in range(1, max_retries + 1):
         try:
             result = process_order(order)
+            if result:
+                mark_as_processed(order_id)
             return result
         
         except ConnectionError as e:
@@ -33,6 +41,8 @@ def process_order_with_retry(order, max_retries=3, delay=2):
             else:
                 logger.error("Order %d - all %d attempts failed", order["id"], max_retries)
                 return False
+            
+processed_orders = set()
 
 MOCK_ORDERS = [
     {"id": 1001, "customer": "Acme Corp", "amount": 500.00, "status": "pending"},
@@ -41,6 +51,13 @@ MOCK_ORDERS = [
     {"id": 1004, "customer": "Delta Co", "amount": "not-a-number", "status": "pending"},
     {"id": 1005, "customer": "Echo Ltd", "amount": 300.00},  # 没有 status 字段
 ]
+
+def is_already_processed(order_id):
+    return order_id in processed_orders
+
+def mark_as_processed(order_id):
+    processed_orders.add(order_id)
+    logger.info("Order %d marked as processed", order_id)
 
 def process_order(order):
     logger.info("Processing order %d for %s", order["id"], order["customer"])
@@ -69,7 +86,7 @@ def process_order(order):
 
     except ConnectionError:
         raise  # 不处理，直接往上抛给 retry 函数
-    
+
     except ValueError as e:
         logger.error("Order %d - validation error: %s", order["id"], str(e))
         return False
@@ -88,13 +105,14 @@ def main():
     success = 0
     failed = 0
     
-    for order in MOCK_ORDERS:
-        result = process_order_with_retry(order)
-        if result:
-            success += 1
-        else:
-            failed += 1
-    
+    for run in range(1, 3):
+        logger.info("--- Run %d ---", run)
+        for order in MOCK_ORDERS:
+            result = process_order_with_retry(order)
+            if result:
+                success += 1
+            else:
+                failed += 1
     logger.info("=== Sync complete. Success: %d, Failed: %d ===", success, failed)
 
 if __name__ == "__main__":
