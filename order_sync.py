@@ -1,4 +1,7 @@
 import logging
+import time
+import random
+
 
 # logging 配置
 logging.basicConfig(
@@ -11,6 +14,25 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
+
+def process_order_with_retry(order, max_retries=3, delay=2):
+    for attempt in range(1, max_retries + 1):
+        try:
+            result = process_order(order)
+            return result
+        
+        except ConnectionError as e:
+            logger.warning(
+                "Order %d - attempt %d/%d failed: %s",
+                order["id"], attempt, max_retries, str(e)
+            )
+            
+            if attempt < max_retries:
+                logger.info("Retrying in %d seconds...", delay)
+                time.sleep(delay)
+            else:
+                logger.error("Order %d - all %d attempts failed", order["id"], max_retries)
+                return False
 
 MOCK_ORDERS = [
     {"id": 1001, "customer": "Acme Corp", "amount": 500.00, "status": "pending"},
@@ -25,6 +47,8 @@ def process_order(order):
     
     # 模拟一个业务规则：金额不能是 0
     try:
+        if random.random() < 0.5:  # 50% 概率模拟网络故障
+           raise ConnectionError("Database connection timeout")
         # 场景1：customer 是 None
         if order["customer"] is None:
             raise ValueError("Customer name is missing")
@@ -43,6 +67,9 @@ def process_order(order):
         logger.info("Order %d completed. Amount: $%.2f, Status: %s", order["id"], amount, status)
         return True
 
+    except ConnectionError:
+        raise  # 不处理，直接往上抛给 retry 函数
+    
     except ValueError as e:
         logger.error("Order %d - validation error: %s", order["id"], str(e))
         return False
@@ -62,7 +89,7 @@ def main():
     failed = 0
     
     for order in MOCK_ORDERS:
-        result = process_order(order)
+        result = process_order_with_retry(order)
         if result:
             success += 1
         else:

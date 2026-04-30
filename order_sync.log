@@ -28,3 +28,67 @@
 2026-04-30 10:08:20,301 [INFO] Processing order 1005 for Echo Ltd
 2026-04-30 10:08:20,301 [ERROR] Order 1005 - missing field: 'status'
 2026-04-30 10:08:20,302 [INFO] === Sync complete. Success: 1, Failed: 4 ===
+2026-04-30 10:15:04,894 [INFO] === Order sync started ===
+2026-04-30 10:15:04,894 [INFO] Processing order 1001 for Acme Corp
+2026-04-30 10:15:04,894 [CRITICAL] Order 1001 - unexpected error: Database connection timeout
+2026-04-30 10:15:04,894 [INFO] Processing order 1002 for Beta Ltd
+2026-04-30 10:15:04,895 [WARNING] Order 1002 has invalid amount: 0
+2026-04-30 10:15:04,895 [INFO] Processing order 1003 for None
+2026-04-30 10:15:04,896 [ERROR] Order 1003 - validation error: Customer name is missing
+2026-04-30 10:15:04,896 [INFO] Processing order 1004 for Delta Co
+2026-04-30 10:15:04,896 [ERROR] Order 1004 - validation error: could not convert string to float: 'not-a-number'
+2026-04-30 10:15:04,897 [INFO] Processing order 1005 for Echo Ltd
+2026-04-30 10:15:04,897 [ERROR] Order 1005 - missing field: 'status'
+2026-04-30 10:15:04,897 [INFO] === Sync complete. Success: 0, Failed: 5 ===
+2026-04-30 10:15:17,187 [INFO] === Order sync started ===
+2026-04-30 10:15:17,187 [INFO] Processing order 1001 for Acme Corp
+2026-04-30 10:15:17,187 [INFO] Order 1001 completed. Amount: $500.00, Status: pending
+2026-04-30 10:15:17,188 [INFO] Processing order 1002 for Beta Ltd
+2026-04-30 10:15:17,188 [CRITICAL] Order 1002 - unexpected error: Database connection timeout
+2026-04-30 10:15:17,188 [INFO] Processing order 1003 for None
+2026-04-30 10:15:17,188 [ERROR] Order 1003 - validation error: Customer name is missing
+2026-04-30 10:15:17,189 [INFO] Processing order 1004 for Delta Co
+2026-04-30 10:15:17,189 [ERROR] Order 1004 - validation error: could not convert string to float: 'not-a-number'
+2026-04-30 10:15:17,189 [INFO] Processing order 1005 for Echo Ltd
+2026-04-30 10:15:17,189 [ERROR] Order 1005 - missing field: 'status'
+2026-04-30 10:15:17,189 [INFO] === Sync complete. Success: 1, Failed: 4 ===
+2026-04-30 10:15:31,832 [INFO] === Order sync started ===
+2026-04-30 10:15:31,832 [INFO] Processing order 1001 for Acme Corp
+2026-04-30 10:15:31,832 [CRITICAL] Order 1001 - unexpected error: Database connection timeout
+2026-04-30 10:15:31,833 [INFO] Processing order 1002 for Beta Ltd
+2026-04-30 10:15:31,833 [CRITICAL] Order 1002 - unexpected error: Database connection timeout
+2026-04-30 10:15:31,833 [INFO] Processing order 1003 for None
+2026-04-30 10:15:31,833 [CRITICAL] Order 1003 - unexpected error: Database connection timeout
+2026-04-30 10:15:31,833 [INFO] Processing order 1004 for Delta Co
+2026-04-30 10:15:31,833 [ERROR] Order 1004 - validation error: could not convert string to float: 'not-a-number'
+2026-04-30 10:15:31,834 [INFO] Processing order 1005 for Echo Ltd
+2026-04-30 10:15:31,834 [CRITICAL] Order 1005 - unexpected error: Database connection timeout
+2026-04-30 10:15:31,834 [INFO] === Sync complete. Success: 0, Failed: 5 ===
+2026-04-30 10:16:48,718 [INFO] === Order sync started ===
+2026-04-30 10:16:48,719 [INFO] Processing order 1001 for Acme Corp
+2026-04-30 10:16:48,719 [INFO] Order 1001 completed. Amount: $500.00, Status: pending
+2026-04-30 10:16:48,719 [INFO] Processing order 1002 for Beta Ltd
+2026-04-30 10:16:48,719 [WARNING] Order 1002 - attempt 1/3 failed: Database connection timeout
+2026-04-30 10:16:48,720 [INFO] Retrying in 2 seconds...
+2026-04-30 10:16:50,720 [INFO] Processing order 1002 for Beta Ltd
+2026-04-30 10:16:50,721 [WARNING] Order 1002 has invalid amount: 0
+2026-04-30 10:16:50,721 [INFO] Processing order 1003 for None
+2026-04-30 10:16:50,721 [WARNING] Order 1003 - attempt 1/3 failed: Database connection timeout
+2026-04-30 10:16:50,721 [INFO] Retrying in 2 seconds...
+2026-04-30 10:16:52,721 [INFO] Processing order 1003 for None
+2026-04-30 10:16:52,722 [ERROR] Order 1003 - validation error: Customer name is missing
+2026-04-30 10:16:52,722 [INFO] Processing order 1004 for Delta Co
+2026-04-30 10:16:52,722 [WARNING] Order 1004 - attempt 1/3 failed: Database connection timeout
+2026-04-30 10:16:52,722 [INFO] Retrying in 2 seconds...
+2026-04-30 10:16:54,723 [INFO] Processing order 1004 for Delta Co
+2026-04-30 10:16:54,723 [ERROR] Order 1004 - validation error: could not convert string to float: 'not-a-number'
+2026-04-30 10:16:54,723 [INFO] Processing order 1005 for Echo Ltd
+2026-04-30 10:16:54,723 [WARNING] Order 1005 - attempt 1/3 failed: Database connection timeout
+2026-04-30 10:16:54,723 [INFO] Retrying in 2 seconds...
+2026-04-30 10:16:56,724 [INFO] Processing order 1005 for Echo Ltd
+2026-04-30 10:16:56,724 [WARNING] Order 1005 - attempt 2/3 failed: Database connection timeout
+2026-04-30 10:16:56,725 [INFO] Retrying in 2 seconds...
+2026-04-30 10:16:58,725 [INFO] Processing order 1005 for Echo Ltd
+2026-04-30 10:16:58,725 [WARNING] Order 1005 - attempt 3/3 failed: Database connection timeout
+2026-04-30 10:16:58,725 [ERROR] Order 1005 - all 3 attempts failed
+2026-04-30 10:16:58,725 [INFO] === Sync complete. Success: 1, Failed: 4 ===
