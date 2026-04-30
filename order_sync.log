@@ -6,3 +6,25 @@
 2026-04-30 09:28:30,613 [INFO] Processing order 1003 for Gamma Inc
 2026-04-30 09:28:30,614 [INFO] Order 1003 completed successfully. Amount: $1200.00
 2026-04-30 09:28:30,614 [INFO] === Sync complete. Success: 2, Failed: 1 ===
+2026-04-30 09:36:56,292 [INFO] === Order sync started ===
+2026-04-30 09:36:56,293 [INFO] Processing order 1001 for Acme Corp
+2026-04-30 09:36:56,293 [INFO] Order 1001 completed successfully. Amount: $500.00
+2026-04-30 09:36:56,293 [INFO] Processing order 1002 for Beta Ltd
+2026-04-30 09:36:56,293 [WARNING] Order 1002 has invalid amount: 0
+2026-04-30 09:36:56,294 [INFO] Processing order 1003 for Gamma Inc
+2026-04-30 09:36:56,294 [INFO] Order 1003 completed successfully. Amount: $1200.00
+2026-04-30 09:36:56,294 [INFO] Processing order 1004 for None
+2026-04-30 09:36:56,294 [ERROR] Order 1004 failed - Customer name is missing
+2026-04-30 09:36:56,294 [INFO] === Sync complete. Success: 2, Failed: 2 ===
+2026-04-30 10:08:20,299 [INFO] === Order sync started ===
+2026-04-30 10:08:20,299 [INFO] Processing order 1001 for Acme Corp
+2026-04-30 10:08:20,300 [INFO] Order 1001 completed. Amount: $500.00, Status: pending
+2026-04-30 10:08:20,300 [INFO] Processing order 1002 for Beta Ltd
+2026-04-30 10:08:20,300 [WARNING] Order 1002 has invalid amount: 0
+2026-04-30 10:08:20,300 [INFO] Processing order 1003 for None
+2026-04-30 10:08:20,300 [ERROR] Order 1003 - validation error: Customer name is missing
+2026-04-30 10:08:20,301 [INFO] Processing order 1004 for Delta Co
+2026-04-30 10:08:20,301 [ERROR] Order 1004 - validation error: could not convert string to float: 'not-a-number'
+2026-04-30 10:08:20,301 [INFO] Processing order 1005 for Echo Ltd
+2026-04-30 10:08:20,301 [ERROR] Order 1005 - missing field: 'status'
+2026-04-30 10:08:20,302 [INFO] === Sync complete. Success: 1, Failed: 4 ===
