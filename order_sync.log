@@ -139,3 +139,11 @@
 2026-04-30 11:07:32,358 [INFO] Processing order 1005 for Echo Ltd
 2026-04-30 11:07:32,358 [ERROR] Order 1005 - missing field: 'status'
 2026-04-30 11:07:32,358 [INFO] === Sync complete. Success: 2, Failed: 8 ===
+2026-05-01 11:55:20,916 [INFO] Processing order 1001 for Acme Corp
+2026-05-01 11:55:20,917 [WARNING] Order 1001 - attempt 1/3 failed: Database connection timeout
+2026-05-01 11:55:20,917 [INFO] Retrying in 2 seconds...
+2026-05-01 11:55:22,918 [INFO] Processing order 1001 for Acme Corp
+2026-05-01 11:55:22,918 [INFO] Order 1001 completed. Amount: $500.00, Status: pending
+2026-05-01 11:55:22,918 [INFO] Order 1001 marked as processed
+2026-05-01 11:57:34,734 [INFO] Order 1001 has already been processed.
+2026-05-01 11:58:02,002 [INFO] Order 1001 has already been processed.

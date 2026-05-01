@@ -1,0 +1,36 @@
+from fastapi import FastAPI
+from order_sync import process_order_with_retry, processed_orders
+
+app = FastAPI()
+
+@app.get("/")
+def root():
+    return {"message": "Order Sync API is running"}
+
+@app.post("/orders/{order_id}/process")
+def process_single_order(order_id: int):
+    # 模拟根据 order_id 找到订单
+    MOCK_ORDERS = [
+        {"id": 1001, "customer": "Acme Corp", "amount": 500.00, "status": "pending"},
+        {"id": 1002, "customer": "Beta Ltd", "amount": 0, "status": "pending"},
+        {"id": 1003, "customer": None, "amount": 1200.00, "status": "pending"},
+        {"id": 1004, "customer": "Delta Co", "amount": "not-a-number", "status": "pending"},
+        {"id": 1005, "customer": "Echo Ltd", "amount": 300.00},
+    ]
+    
+    order = next((o for o in MOCK_ORDERS if o["id"] == order_id), None)
+    
+    if order is None:
+        return {"success": False, "message": f"Order {order_id} not found"}
+    
+    result = process_order_with_retry(order)
+    
+    return {
+        "success": result,
+        "order_id": order_id,
+        "already_processed": order_id in processed_orders
+    }
+
+@app.get("/orders/processed")
+def get_processed_orders():
+    return {"processed_order_ids": list(processed_orders)}
